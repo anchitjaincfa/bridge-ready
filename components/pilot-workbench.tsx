@@ -159,7 +159,7 @@ export function PilotWorkbench() {
               <div className="sharing-box">
                 <div className="row-between">
                   <div><h3>Limited case consent</h3><p>Case summary, ledger status, and plan status only.</p></div>
-                  <button className={consent ? "switch on" : "switch"} onClick={() => setConsent((value) => !value)} aria-label="Toggle sample consent"><span /></button>
+                  <button className={consent ? "switch on" : "switch"} onClick={() => setConsent((value) => !value)} aria-label="Toggle sample consent" aria-pressed={consent}><span /></button>
                 </div>
                 <ul className="scope-list"><li>✓ Case summary</li><li>✓ Blocker status</li><li>✓ Plan status</li></ul>
               </div>
@@ -267,17 +267,17 @@ export function PilotWorkbench() {
       <header className="workbench-header">
         <a className="brand" href="/"><span className="brand-mark">B</span><span>BridgeReady</span></a>
         <div className="mode-switch">
-          {(["Borrower", "Specialist", "Partner"] as Mode[]).map((item) => <button key={item} onClick={() => setMode(item)} className={mode === item ? "active" : ""}>{item}</button>)}
+          {(["Borrower", "Specialist", "Partner"] as Mode[]).map((item) => <button key={item} onClick={() => setMode(item)} className={mode === item ? "active" : ""} aria-pressed={mode === item}>{item}</button>)}
         </div>
         <Pill tone="green">Synthetic data only</Pill>
       </header>
       <div className="shell workbench-shell">
-        <div className="case-bar">
+        <div className="pilot-banner" role="status">Synthetic demonstration only — do not enter personal, financial, or document information.</div><div className="case-bar">
           <div><p className="crumb">Pilot cases / BR-204</p><h1>Northstar Studio <span>· sample case</span></h1></div>
           <div className="consent-chip"><span className="dot" /><div><small>Consent</small><b>{consent ? "Active, limited scope" : "Paused"}</b></div></div>
         </div>
         {mode === "Borrower" ? <div className="borrower-layout"><aside className="sidebar"><p>Borrower workspace</p>{(["Overview", "Packet", "Ledger", "Plan", "Sharing"] as BorrowerView[]).map((item) => <button className={view === item ? "active" : ""} key={item} onClick={() => setView(item)}>{item}<span>›</span></button>)}<div className="sidebar-note">The pilot never accepts uploads or identity information.</div></aside><section>{borrowerContent()}</section></div> : mode === "Specialist" ? specialistContent() : partnerContent()}
-        <footer className="workbench-footer">● Sample-only data · ◌ No external case action · ◐ Human review remains visible</footer>
+        <p className="sr-only" aria-live="polite">Current workspace: {mode}. Sample consent is {consent ? "active" : "paused"}.</p><footer className="workbench-footer">● Sample-only data · ◌ No external case action · ◐ Human review remains visible</footer>
       </div>
     </main>
   );

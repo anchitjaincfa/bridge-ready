@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseRoute, countByClass, syntheticBlockers } from "@/lib/case-rules";
+import { chooseRoute, countByClass, syntheticBlockers } from "../lib/case-rules";
 
 describe("synthetic case routing", () => {
   it("routes a structural example to documentation support", () => {

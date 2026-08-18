@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "containsPersonalData": false,
+  "allowedUse": ["interactive UI demonstration", "automated tests"],
+  "sources": [{ "kind": "generated", "license": "Internal synthetic-only fixture" }],
+  "prohibitedSources": [
+    "email",
+    "bank statements",
+    "credit reports",
+    "loan applications",
+    "real customer records",
+    "production exports"
+  ]
+}
